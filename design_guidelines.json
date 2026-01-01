@@ -1,0 +1,90 @@
+{
+  "typography": {
+    "font_family": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');"
+    ]
+  },
+  "colors": {
+    "theme": "soft_utility",
+    "palette": {
+      "background": "bg-slate-50 dark:bg-slate-950",
+      "surface": "bg-white dark:bg-slate-900",
+      "primary": "bg-slate-900 text-white dark:bg-slate-50 dark:text-slate-900",
+      "border": "border-slate-200 dark:border-slate-800",
+      "timeline_options": [
+        { "name": "Neon Cyan", "value": "#06b6d4", "class": "bg-cyan-500" },
+        { "name": "Hot Pink", "value": "#ec4899", "class": "bg-pink-500" },
+        { "name": "Lime Acid", "value": "#84cc16", "class": "bg-lime-500" },
+        { "name": "Electric Purple", "value": "#a855f7", "class": "bg-purple-500" },
+        { "name": "Solar Orange", "value": "#f97316", "class": "bg-orange-500" }
+      ]
+    }
+  },
+  "layout": {
+    "structure": "The Control Room Grid",
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8",
+      "item_gap": "gap-4"
+    },
+    "grid_strategy": "Vertical list of Client Cards. Each card contains a horizontal scrollable timeline."
+  },
+  "components": {
+    "ClientCard": {
+      "description": "A container splitting client info (left) and timeline (right).",
+      "style": "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden"
+    },
+    "TimelineRail": {
+      "description": "Horizontal scroll container. The 'Metro Line'.",
+      "style": "relative h-32 flex items-center overflow-x-auto no-scrollbar px-8 w-full",
+      "interaction": "Clicking on the rail opens 'Add Deadline' dialog."
+    },
+    "TimelineNode": {
+      "description": "A point on the timeline representing a deadline.",
+      "style": "absolute top-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer",
+      "visuals": "w-4 h-4 rounded-full border-2 border-white dark:border-slate-900 shadow-sm z-10 transition-transform hover:scale-125"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Use subtle noise or grain on the sidebar background if possible.",
+    "shadows": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+    "glassmorphism": "backdrop-blur-md bg-white/80 border-b border-slate-200/50 sticky top-0 z-50"
+  },
+  "image_urls": {
+    "textures": [
+      {
+        "url": "https://images.pexels.com/photos/2457284/pexels-photo-2457284.jpeg",
+        "category": "background_texture",
+        "description": "Abstract geometric white texture for empty states or subtle headers."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: The project uses .js files for React, NOT .tsx. Adjust all file extensions accordingly.",
+    "CRITICAL: No authentication is required. The root route '/' should render the Dashboard directly.",
+    "IMPLEMENTATION: Use 'framer-motion' for smooth entrance animations of the client list.",
+    "TIMELINE LOGIC: The timeline should be a horizontal scroll view. Deadlines are placed based on date sorting. If dates are too close, ensure minimum spacing.",
+    "CUSTOMIZATION: When adding a client, allow picking a color from the 'timeline_options' palette. This color applies to their specific timeline rail and nodes.",
+    "DATA-TESTID: Add 'data-testid' to all interactive elements (buttons, inputs, timeline nodes).",
+    "EMPTY STATE: If no clients exist, show a beautiful empty state using the provided texture image and a large 'Add Client' button."
+  ],
+  "universal_guidelines": [
+    "Do not use generic gradients.",
+    "Use 2-3x more spacing than typical.",
+    "Every interaction needs micro-animations.",
+    "Never use 'Inter' for headings.",
+    "Use 'sonner' for toast notifications."
+  ]
+}
